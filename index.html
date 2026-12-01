@@ -1,375 +1,104 @@
-
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Language Keyboard Studio</title>
-<style>
-:root {
-  --accent:#8275ed;
-  --bg:#f5f4fa;
-  --panel:#ffffff;
-  --text:#282638;
+{
+  "version": 1,
+  "langName": "나만의 언어",
+  "boardName": "MY LANGUAGE KEYBOARD",
+  "accent": "#8275ed",
+  "keys": [
+    {
+      "symbol": "┐",
+      "name": "ㄱ"
+    },
+    {
+      "symbol": "∪",
+      "name": "ㄴ"
+    },
+    {
+      "symbol": "┌",
+      "name": "ㄷ"
+    },
+    {
+      "symbol": "≡",
+      "name": "ㄹ"
+    },
+    {
+      "symbol": "Π",
+      "name": "ㅁ"
+    },
+    {
+      "symbol": "̈",
+      "name": "ㅂ"
+    },
+    {
+      "symbol": "Λ",
+      "name": "ㅅ"
+    },
+    {
+      "symbol": "○",
+      "name": "ㅇ"
+    },
+    {
+      "symbol": "ı∧",
+      "name": "ㅈ"
+    },
+    {
+      "symbol": "∩",
+      "name": "ㅊ"
+    },
+    {
+      "symbol": "F",
+      "name": "ㅋ"
+    },
+    {
+      "symbol": "Ǝ",
+      "name": "ㅌ"
+    },
+    {
+      "symbol": "⊤",
+      "name": "ㅍ"
+    },
+    {
+      "symbol": "ö",
+      "name": "ㅎ"
+    },
+    {
+      "symbol": "—",
+      "name": "ㅏ"
+    },
+    {
+      "symbol": "＝",
+      "name": "ㅑ"
+    },
+    {
+      "symbol": "＋",
+      "name": "ㅓ"
+    },
+    {
+      "symbol": "＃",
+      "name": "ㅕ"
+    },
+    {
+      "symbol": "┆",
+      "name": "ㅗ"
+    },
+    {
+      "symbol": "Ⅱ",
+      "name": "ㅛ"
+    },
+    {
+      "symbol": "–ı",
+      "name": "ㅜ"
+    },
+    {
+      "symbol": "⁝ı",
+      "name": "ㅠ"
+    },
+    {
+      "symbol": "ı",
+      "name": "ㅡ"
+    },
+    {
+      "symbol": "ı̇",
+      "name": "ㅣ"
+    }
+  ]
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:"Pretendard","Noto Sans KR",sans-serif;
-}
-header{
-  background:linear-gradient(130deg,#7167db,#a18bea);
-  color:white;padding:25px 20px 30px;
-  border-radius:0 0 26px 26px;
-}
-header h1{margin:0;font-size:24px}
-header p{font-size:12px;opacity:.85;margin:8px 0 0}
-main{max-width:850px;margin:auto;padding:17px}
-.card{
-  background:var(--panel);border-radius:19px;
-  padding:17px;margin-bottom:15px;
-  box-shadow:0 4px 18px #28204c0b;
-}
-h2{font-size:16px;margin:0 0 14px}
-.small{font-size:12px;color:#888}
-input,textarea,select{
-  width:100%;padding:12px;border:1px solid #e5e2ed;
-  border-radius:11px;background:#faf9fd;
-  font-size:14px;outline:none;color:var(--text);
-}
-input:focus,textarea:focus{border-color:var(--accent)}
-button{
-  border:0;border-radius:11px;padding:11px 14px;
-  font-size:13px;font-weight:650;cursor:pointer;
-}
-.primary{background:var(--accent);color:white}
-.soft{background:#f0edff;color:#6759cb}
-.danger{background:#fff0f0;color:#d34d65}
-.dark{background:#343047;color:white}
-.controls{display:flex;gap:8px;flex-wrap:wrap}
-.controls button{flex:1}
-.grid{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:8px;
-}
-.key{
-  min-width:0;min-height:64px;background:#f4f2fc;
-  color:#39344c;border:1px solid #ebe7f7;
-  border-radius:12px;display:flex;
-  flex-direction:column;justify-content:center;
-  align-items:center;gap:4px;position:relative;
-}
-.key b{font-size:22px;overflow-wrap:anywhere}
-.key small{font-size:10px;color:#8a849e}
-.key:active{background:#e5e0ff}
-.keytools{display:flex;gap:4px;margin-top:5px}
-.keytools button{padding:5px 8px;font-size:11px}
-textarea{resize:vertical;min-height:105px;line-height:1.7}
-.output{font-size:21px;min-height:100px}
-.tag{
-  display:inline-block;background:#f0edff;color:#685ac9;
-  padding:5px 9px;border-radius:20px;font-size:11px;
-}
-label{display:block;font-size:12px;color:#777;margin:12px 0 6px}
-#toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-  background:#29263b;color:white;padding:12px 18px;
-  border-radius:30px;font-size:12px;opacity:0;
-  pointer-events:none;transition:.2s;
-}
-#toast.show{opacity:1}
-@media(max-width:430px){
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  main{padding:12px}
-}
-</style>
-</head>
-<body>
-
-<header>
-  <h1>✦ My Language Studio</h1>
-  <p>CREATE YOUR OWN LANGUAGE KEYBOARD</p>
-</header>
-
-<main>
-
-<section class="card">
-  <h2>① 언어 설정</h2>
-  <label>언어 이름</label>
-  <input id="langName" value="My Language" placeholder="내 언어 이름">
-  <label>키보드 테마 색상</label>
-  <input id="accent" type="color" value="#8275ed">
-  <label>키보드 이름</label>
-  <input id="boardName" value="MY KEYBOARD">
-</section>
-
-<section class="card">
-  <h2>② 나만의 글자 만들기</h2>
-  <p class="small">원하는 문자를 입력하고 추가해 봐!</p>
-  <label>표시할 문자</label>
-  <input id="newSymbol" placeholder="예: △">
-  <label>키 이름 또는 발음 (선택)</label>
-  <input id="newName" placeholder="예: a">
-  <div class="controls" style="margin-top:12px">
-    <button class="primary" onclick="addKey()">＋ 글자 추가</button>
-  </div>
-</section>
-
-<section class="card">
-  <h2>③ 내 키보드 편집</h2>
-  <div class="controls" style="margin-bottom:13px">
-    <button class="soft" onclick="moveMode()">순서 변경 안내</button>
-    <button class="danger" onclick="resetKeys()">초기화</button>
-  </div>
-  <div id="keyboard" class="grid"></div>
-  <p class="small" style="margin-bottom:0">각 글자의 편집 버튼으로 수정하거나 삭제할 수 있어.</p>
-</section>
-
-<section class="card">
-  <h2>④ 키보드 입력 테스트</h2>
-  <span class="tag">LIVE PREVIEW</span>
-  <p class="small">위의 글자 버튼을 누르면 아래에 입력돼.</p>
-  <div id="preview" class="grid" style="margin:14px 0"></div>
-  <textarea id="output" class="output" placeholder="여기에 나만의 언어가 입력돼!"></textarea>
-  <div class="controls" style="margin-top:10px">
-    <button class="soft" onclick="space()">띄어쓰기</button>
-    <button class="soft" onclick="backspace()">⌫ 삭제</button>
-    <button class="soft" onclick="newline()">↵ 줄바꿈</button>
-    <button class="danger" onclick="clearOutput()">전체 삭제</button>
-  </div>
-  <button class="primary" style="width:100%;margin-top:10px" onclick="copyText()">입력한 글자 복사</button>
-</section>
-
-<section class="card">
-  <h2>⑤ 자판 저장 및 내보내기</h2>
-  <p class="small">이 기기에 저장하거나 다른 기기로 옮길 수 있어.</p>
-  <div class="controls">
-    <button class="primary" onclick="saveData()">저장하기</button>
-    <button class="soft" onclick="loadData()">불러오기</button>
-  </div>
-  <div class="controls" style="margin-top:9px">
-    <button class="dark" onclick="exportData()">파일로 내보내기</button>
-    <button class="soft" onclick="document.getElementById('file').click()">파일 가져오기</button>
-  </div>
-  <input id="file" type="file" accept=".json,application/json" hidden onchange="importData(event)">
-</section>
-
-<footer style="text-align:center;padding:10px 0 25px;color:#999;font-size:11px">
-  MY LANGUAGE STUDIO · YOUR OWN ALPHABET
-</footer>
-</main>
-<div id="toast">저장 완료!</div>
-
-<script>
-const defaults = [
- ["△","a"],["◈","b"],["Ж","c"],["⊙","d"],
- ["※","e"],["⌘","f"],["λ","g"],["☆","h"],
- ["∇","i"],["♧","j"],["Ψ","k"],["⊕","l"],
- ["ϟ","m"],["◇","n"],["∞","o"],["♢","p"]
-];
-
-let keys = defaults.map(([symbol,name])=>({symbol,name}));
-
-const $ = id => document.getElementById(id);
-
-function notify(message){
- const t=$("toast");
- t.textContent=message;
- t.classList.add("show");
- setTimeout(()=>t.classList.remove("show"),1700);
-}
-
-function render(){
- $("keyboard").innerHTML="";
- $("preview").innerHTML="";
-
- keys.forEach((item,index)=>{
-   const key=document.createElement("div");
-   key.className="key";
-   const b=document.createElement("b");
-   b.textContent=item.symbol;
-   const small=document.createElement("small");
-   small.textContent=item.name || "글자";
-   key.append(b,small);
-
-   const tools=document.createElement("div");
-   tools.className="keytools";
-
-   const edit=document.createElement("button");
-   edit.className="soft";
-   edit.textContent="수정";
-   edit.onclick=()=>editKey(index);
-
-   const del=document.createElement("button");
-   del.className="danger";
-   del.textContent="삭제";
-   del.onclick=()=>deleteKey(index);
-
-   tools.append(edit,del);
-   key.append(tools);
-   $("keyboard").append(key);
-
-   const preview=document.createElement("button");
-   preview.className="key";
-   preview.innerHTML="";
-   const symbol=document.createElement("b");
-   symbol.textContent=item.symbol;
-   const name=document.createElement("small");
-   name.textContent=item.name || "";
-   preview.append(symbol,name);
-   preview.onclick=()=>typeKey(item.symbol);
-   $("preview").append(preview);
- });
-}
-
-function addKey(){
- const symbol=$("newSymbol").value.trim();
- const name=$("newName").value.trim();
- if(!symbol){notify("문자를 입력해 줘!");return}
- if(keys.some(k=>k.symbol===symbol)){
-   notify("이미 있는 문자야!");return;
- }
- keys.push({symbol,name});
- $("newSymbol").value="";
- $("newName").value="";
- render();
- notify("새 글자 추가 완료!");
-}
-
-function editKey(i){
- const symbol=prompt("새 문자 입력",keys[i].symbol);
- if(symbol===null)return;
- if(!symbol.trim())return notify("문자는 비울 수 없어.");
- const name=prompt("발음 또는 키 이름",keys[i].name);
- if(name===null)return;
- keys[i]={symbol:symbol.trim(),name:name.trim()};
- render();
- notify("수정 완료!");
-}
-
-function deleteKey(i){
- if(!confirm("이 글자를 삭제할까?"))return;
- keys.splice(i,1);
- render();
- notify("삭제했어!");
-}
-
-function typeKey(symbol){
- const o=$("output");
- const start=o.selectionStart;
- const end=o.selectionEnd;
- o.setRangeText(symbol,start,end,"end");
- o.focus();
-}
-
-function space(){typeKey(" ")}
-function newline(){typeKey("\n")}
-function backspace(){
- const o=$("output");
- const s=o.selectionStart,e=o.selectionEnd;
- if(s===e && s>0)o.setRangeText("",s-1,s,"end");
- else o.setRangeText("",s,e,"end");
- o.focus();
-}
-function clearOutput(){
- if(confirm("입력한 내용을 모두 지울까?")){
- $("output").value="";
- }
-}
-async function copyText(){
- try{
- await navigator.clipboard.writeText($("output").value);
- notify("복사 완료!");
- }catch(e){
- $("output").select();
- document.execCommand("copy");
- notify("복사했어!");
- }
-}
-
-function moveMode(){
- alert("순서를 변경하려면 수정 버튼으로 문자를 바꾸거나, 파일 내보내기 후 JSON의 keys 배열 순서를 바꿔 다시 가져오면 돼!");
-}
-
-function getData(){
- return {
- version:1,
- langName:$("langName").value,
- boardName:$("boardName").value,
- accent:$("accent").value,
- keys:keys
- };
-}
-
-function applyData(data){
- if(!data || !Array.isArray(data.keys))throw Error("잘못된 파일");
- keys=data.keys.map(k=>({
- symbol:String(k.symbol || ""),
- name:String(k.name || "")
- })).filter(k=>k.symbol);
- $("langName").value=data.langName || "My Language";
- $("boardName").value=data.boardName || "MY KEYBOARD";
- $("accent").value=data.accent || "#8275ed";
- applyTheme();
- render();
-}
-
-function applyTheme(){
- document.documentElement.style.setProperty("--accent",$("accent").value);
-}
-
-$("accent").addEventListener("input",applyTheme);
-
-function saveData(){
- try{
- localStorage.setItem("myLanguageStudio",JSON.stringify(getData()));
- notify("이 기기에 저장했어!");
- }catch(e){notify("저장에 실패했어.");}
-}
-
-function loadData(){
- const raw=localStorage.getItem("myLanguageStudio");
- if(!raw){notify("저장된 파일이 없어!");return;}
- try{
- applyData(JSON.parse(raw));
- notify("불러오기 완료!");
- }catch(e){notify("불러오기에 실패했어.");}
-}
-
-function exportData(){
- const blob=new Blob([JSON.stringify(getData(),null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="my-language-keyboard.json";
- a.click();
- URL.revokeObjectURL(url);
- notify("파일 내보내기 완료!");
-}
-
-function importData(event){
- const file=event.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
- try{
- applyData(JSON.parse(reader.result));
- saveData();
- notify("파일 가져오기 완료!");
- }catch(e){notify("올바른 자판 파일이 아니야.");}
- };
- reader.readAsText(file);
- event.target.value="";
-}
-
-function resetKeys(){
- if(!confirm("기본 예시 글자로 초기화할까?"))return;
- keys=defaults.map(([symbol,name])=>({symbol,name}));
- render();
-}
-
-applyTheme();
-render();
-</script>
-</body>
-</html>
